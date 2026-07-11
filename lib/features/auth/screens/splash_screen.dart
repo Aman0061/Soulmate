@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/design_system.dart';
 import '../../../core/providers/auth_provider.dart';
+import '../../../core/providers/pin_provider.dart';
 import 'onboarding_screen.dart';
+import 'pin_lock_screen.dart';
 import '../../home/screens/app_shell.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -82,6 +84,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     if (authState.user == null) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+      );
+    } else if (ref.read(pinProvider)) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const PinLockScreen()),
       );
     } else {
       Navigator.of(context).pushReplacement(
