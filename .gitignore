@@ -48,3 +48,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 .claude/settings.local.json
+
+# Worktrees for isolated feature work
+.worktrees/
