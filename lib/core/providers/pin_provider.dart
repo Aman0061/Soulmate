@@ -18,6 +18,10 @@ class PinNotifier extends StateNotifier<bool> {
     state = hash != null;
   }
 
+  Future<bool> hasPin() async {
+    return await _storage.read(key: _pinHashKey) != null;
+  }
+
   Future<void> setPin(String pin) async {
     await _storage.write(key: _pinHashKey, value: _hashPin(pin));
     state = true;

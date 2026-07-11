@@ -85,7 +85,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const OnboardingScreen()),
       );
-    } else if (ref.read(pinProvider)) {
+      return;
+    }
+
+    final hasPin = await ref.read(pinProvider.notifier).hasPin();
+    if (!mounted) return;
+
+    if (hasPin) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(builder: (_) => const PinLockScreen()),
       );
