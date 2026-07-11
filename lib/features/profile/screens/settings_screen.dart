@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/design_system.dart';
+import '../../../core/providers/pin_provider.dart';
+import '../../auth/screens/pin_setup_screen.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   final String title;
@@ -38,6 +40,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _morningWishController.dispose();
     _nightWishController.dispose();
     super.dispose();
+  }
+
+  Future<void> _handlePinToggle(BuildContext context, bool enable) async {
+    final mode = enable ? PinSetupMode.create : PinSetupMode.confirmToDisable;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => PinSetupScreen(mode: mode)),
+    );
   }
 
   @override
@@ -244,6 +253,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     onTap: () {
                       AppToast.show(context, 'Функция изменения Email в разработке 🚀');
                     },
+                  ),
+                ),
+                const SizedBox(height: 24),
+                _buildSectionLabel('БЕЗОПАСНОСТЬ'),
+                const SizedBox(height: 8),
+                Container(
+                  decoration: BoxDecoration(
+                    color: cardBg,
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: borderInput, width: 0.5),
+                  ),
+                  child: _buildSwitchTile(
+                    icon: Icons.lock_outline_rounded,
+                    title: 'PIN-код',
+                    subtitle: 'Запрашивать при запуске приложения',
+                    value: ref.watch(pinProvider),
+                    onChanged: (v) => _handlePinToggle(context, v),
+                    iconColor: const Color(0xFFF35C38),
                   ),
                 ),
               ],
