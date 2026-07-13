@@ -6,8 +6,10 @@ import '../../../core/theme/design_system.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/moments_provider.dart';
 import '../../../core/providers/theme_provider.dart';
+import '../../../core/providers/pin_provider.dart';
 import '../../../core/models/models.dart';
 import '../../auth/screens/auth_screen.dart';
+import '../../auth/screens/pin_setup_screen.dart';
 import 'settings_screen.dart';
 import 'edit_profile_screen.dart';
 
@@ -376,6 +378,8 @@ class ProfileScreen extends ConsumerWidget {
                     _buildAccountTile('Конфиденциальность', textPrimary, () {
                       _showStubSnackBar(context, 'Настройки приватности в разработке 🚀');
                     }),
+                    _buildDivider(borderCol),
+                    _buildPinToggleTile(context, ref, textPrimary, textSecondary),
                   ],
                 ),
               ),
@@ -536,6 +540,52 @@ class ProfileScreen extends ConsumerWidget {
 
   void _showStubSnackBar(BuildContext context, String text) {
     AppToast.show(context, text);
+  }
+
+  Future<void> _handlePinToggle(BuildContext context, WidgetRef ref, bool enable) async {
+    final mode = enable ? PinSetupMode.create : PinSetupMode.confirmToDisable;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => PinSetupScreen(mode: mode)),
+    );
+  }
+
+  Widget _buildPinToggleTile(BuildContext context, WidgetRef ref, Color textPrimary, Color textSecondary) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'PIN-код',
+              style: GoogleFonts.manrope(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: textPrimary,
+              ),
+            ),
+          ),
+          Transform.scale(
+            scale: 0.85,
+            child: Switch(
+              value: ref.watch(pinProvider),
+              onChanged: (v) => _handlePinToggle(context, ref, v),
+              activeThumbColor: Colors.white,
+              activeTrackColor: const Color(0xFFF35C38),
+              inactiveThumbColor: Colors.white,
+              inactiveTrackColor: Colors.grey.shade300,
+              trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+              thumbIcon: WidgetStateProperty.resolveWith<Icon?>((Set<WidgetState> states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const Icon(Icons.check_rounded, color: Color(0xFFF35C38), size: 16);
+                }
+                return null;
+              }),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildThemeToggleTile(BuildContext context, WidgetRef ref, Color textPrimary, Color textSecondary) {

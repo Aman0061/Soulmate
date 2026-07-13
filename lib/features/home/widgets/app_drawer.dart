@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/design_system.dart';
 import '../../../core/providers/auth_provider.dart';
 import '../../auth/screens/auth_screen.dart';
-import '../../profile/screens/settings_screen.dart';
 import '../../capsules/screens/time_capsules_screen.dart';
 import '../../wishlist/screens/wishlist_screen.dart';
 import '../../anniversaries/screens/anniversaries_screen.dart';
@@ -348,21 +347,6 @@ class AppDrawer extends ConsumerWidget {
                 // APP section
                 _buildSectionLabel('ПРИЛОЖЕНИЕ'),
                 const SizedBox(height: 8),
-
-                // Settings (Sun icon)
-                _buildDrawerTile(
-                  icon: Icons.wb_sunny_outlined,
-                  title: 'Настройки',
-                  color: tileText,
-                  hasArrow: true,
-                  onTap: () {
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
-                    );
-                  },
-                ),
 
                 // Share Soulmate
                 _buildDrawerTile(

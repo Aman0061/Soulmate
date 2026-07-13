@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/design_system.dart';
-import '../../../core/providers/pin_provider.dart';
-import '../../auth/screens/pin_setup_screen.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   final String title;
@@ -42,13 +40,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     super.dispose();
   }
 
-  Future<void> _handlePinToggle(BuildContext context, bool enable) async {
-    final mode = enable ? PinSetupMode.create : PinSetupMode.confirmToDisable;
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => PinSetupScreen(mode: mode)),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -61,7 +52,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final scaffoldBg = isDark ? AppColors.darkBackground : const Color(0xFFF6F3EC);
 
     final showNotifications = widget.title == 'Settings' || widget.title == 'Notifications' || widget.title == 'Настройки' || widget.title == 'Уведомления';
-    final showAccount = widget.title == 'Settings' || widget.title == 'Настройки';
 
     return Scaffold(
       backgroundColor: scaffoldBg,
@@ -227,52 +217,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-              ],
-
-              // ── ACCOUNT SECTION ──
-              if (showAccount) ...[
-                _buildSectionLabel('АККАУНТ'),
-                const SizedBox(height: 8),
-                Container(
-                  decoration: BoxDecoration(
-                    color: cardBg,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: borderInput, width: 0.5),
-                  ),
-                  child: ListTile(
-                    leading: const Icon(Icons.mail_outline_rounded, color: Color(0xFFF35C38), size: 22),
-                    title: Text(
-                      'Изменить email',
-                      style: GoogleFonts.manrope(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: textPrimary,
-                      ),
-                    ),
-                    trailing: const Icon(Icons.chevron_right_rounded, color: Color(0xFFB0AAA0), size: 20),
-                    onTap: () {
-                      AppToast.show(context, 'Функция изменения Email в разработке 🚀');
-                    },
-                  ),
-                ),
-                const SizedBox(height: 24),
-                _buildSectionLabel('БЕЗОПАСНОСТЬ'),
-                const SizedBox(height: 8),
-                Container(
-                  decoration: BoxDecoration(
-                    color: cardBg,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: borderInput, width: 0.5),
-                  ),
-                  child: _buildSwitchTile(
-                    icon: Icons.lock_outline_rounded,
-                    title: 'PIN-код',
-                    subtitle: 'Запрашивать при запуске приложения',
-                    value: ref.watch(pinProvider),
-                    onChanged: (v) => _handlePinToggle(context, v),
-                    iconColor: const Color(0xFFF35C38),
-                  ),
-                ),
               ],
             ],
           ),
